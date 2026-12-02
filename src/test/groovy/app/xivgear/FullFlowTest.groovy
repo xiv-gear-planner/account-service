@@ -51,11 +51,13 @@ class FullFlowTest {
 		Assertions.assertEquals "no-cache", resp.header("Cache-Control")
 		Assertions.assertEquals "no-cache", resp.header("Pragma")
 		Assertions.assertEquals "0", resp.header("Expires")
+		Assertions.assertEquals "https://xivgear.app", resp.header("Access-Control-Allow-Origin")
+		Assertions.assertEquals "true", resp.header("Access-Control-Allow-Credentials")
 	}
 
 	static <X> MutableHttpRequest<X> addHeaders(MutableHttpRequest<X> req) {
 		req.header "xivgear-csrf", "1"
-		req.header "Origin", "https://foo.bar.com/"
+		req.header "Origin", "https://xivgear.app"
 	}
 
 	@Test
@@ -76,6 +78,21 @@ class FullFlowTest {
 		HttpRequest<?> req = HttpRequest.GET(server.URI.resolve("account/current"))
 		HttpResponse<String> response = client.toBlocking().exchange(req, Argument.STRING, Argument.STRING)
 		Assertions.assertEquals(HttpStatus.FORBIDDEN, response.status)
+	}
+
+	@Test
+	void testCredentialedLoginCorsPreflight() {
+		["https://xivgear.app", "https://www.xivgear.app", "https://api.xivgear.app", "https://beta-1.xivgear.app"].each { String origin ->
+			HttpRequest<?> req = HttpRequest.OPTIONS(server.URI.resolve("account/login"))
+					.header("Origin", origin)
+					.header("Access-Control-Request-Method", "POST")
+					.header("Access-Control-Request-Headers", "content-type,xivgear-csrf")
+
+			HttpResponse<String> response = client.toBlocking().exchange(req, Argument.STRING, Argument.STRING)
+			Assertions.assertEquals(HttpStatus.OK, response.status)
+			Assertions.assertEquals(origin, response.header("Access-Control-Allow-Origin"))
+			Assertions.assertEquals("true", response.header("Access-Control-Allow-Credentials"))
+		}
 	}
 
 	@Test

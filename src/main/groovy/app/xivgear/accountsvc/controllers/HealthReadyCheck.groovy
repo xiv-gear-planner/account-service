@@ -4,7 +4,6 @@ import app.xivgear.accountsvc.nosql.RawNoSqlTable
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 import io.micronaut.context.BeanContext
-import io.micronaut.context.BeanProvider
 import io.micronaut.context.annotation.Context
 import io.micronaut.core.annotation.Order
 import io.micronaut.http.HttpResponse
@@ -13,15 +12,15 @@ import io.micronaut.http.MediaType
 import io.micronaut.http.annotation.Controller
 import io.micronaut.http.annotation.Get
 import io.micronaut.http.annotation.Produces
+import io.micronaut.security.annotation.Secured
+import io.micronaut.security.rules.SecurityRule
 import io.swagger.v3.oas.annotations.Operation
-import jakarta.annotation.security.PermitAll
 import jakarta.inject.Inject
-
 
 @Controller("/")
 @CompileStatic
 @Context
-@PermitAll
+@Secured(SecurityRule.IS_ANONYMOUS)
 @Slf4j
 @Order(-1000)
 class HealthReadyCheck {

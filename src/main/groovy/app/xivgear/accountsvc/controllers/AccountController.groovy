@@ -32,7 +32,6 @@ import io.swagger.v3.oas.annotations.media.Content
 import io.swagger.v3.oas.annotations.media.Schema
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import io.swagger.v3.oas.annotations.security.SecurityRequirement
-import jakarta.annotation.security.PermitAll
 import jakarta.inject.Singleton
 import jakarta.validation.Valid
 
@@ -76,7 +75,7 @@ class AccountController {
 		this.passwordHasher = passwordHasher
 	}
 //
-//	@PermitAll
+//	@Secured(SecurityRule.IS_ANONYMOUS)
 //	@Get("/count")
 //	String count() {
 //		return accOps.count().toString()
@@ -164,7 +163,7 @@ class AccountController {
 	 * @param request
 	 * @return
 	 */
-	@PermitAll
+	@Secured(SecurityRule.IS_ANONYMOUS)
 	@Post("/login")
 	HttpResponse<LoginResponse> login(@Body LoginRequest loginRequest, HttpRequest<?> request) {
 
@@ -193,7 +192,7 @@ class AccountController {
 	 *
 	 * This is part 1 - you request that a code be sent.
 	 */
-	@PermitAll
+	@Secured(SecurityRule.IS_ANONYMOUS)
 	@Post("/initiatePasswordReset")
 	HttpResponse<?> initiatePasswordReset(@Body @Valid InitiatePasswordResetRequest body, HttpRequest<?> request) {
 
@@ -227,7 +226,7 @@ class AccountController {
 					schema = @Schema(implementation = ValidationErrorResponse.class)
 			)
 	)
-	@PermitAll
+	@Secured(SecurityRule.IS_ANONYMOUS)
 	@Post("/finalizePasswordReset")
 	HttpResponse<?> finalizePasswordReset(@Body @Valid FinalizePasswordResetRequest body, HttpRequest<?> request) {
 
@@ -304,7 +303,7 @@ class AccountController {
 	 * @return
 	 */
 	@Get("/current")
-	@PermitAll
+	@Secured(SecurityRule.IS_ANONYMOUS)
 	AccountInfoResponse currentAccount(@Nullable Authentication auth) {
 		return new AccountInfoResponse().tap {
 			if (auth == null) {
