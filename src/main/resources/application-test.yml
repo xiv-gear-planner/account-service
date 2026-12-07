@@ -1,5 +1,3 @@
-#micronaut:
-
 #oci:
 #  tenant-id: ${ORACLE_CLOUD_TENANT_ID}
 #  user-id: ${ORACLE_CLOUD_USER_ID}

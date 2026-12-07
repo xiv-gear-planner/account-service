@@ -60,6 +60,22 @@ micronaut:
     host: 0.0.0.0
     cors:
       enabled: true
+      configurations:
+        xivgear:
+          allowed-origins:
+            - https://xivgear.app
+          allowed-origins-regex: '^https://[a-z0-9-]+\.xivgear\.app$'
+          allowed-methods:
+            - GET
+            - POST
+          allowed-headers:
+            - Accept
+            - Authorization
+            - Content-Type
+            - xivgear-csrf
+          allow-credentials: true
+
+
   openapi:
     enabled: true
   swagger:

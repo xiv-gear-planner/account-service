@@ -1,3 +1,14 @@
 xivgear:
   accountService:
     cookieDomain: null
+
+micronaut:
+  server:
+    port: 8086
+    cors:
+      # Allow local development
+      localhost-pass-through: true
+      configurations:
+        xivgear:
+          allowed-origins-regex: '.*'
+
