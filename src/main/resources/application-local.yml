@@ -10,7 +10,5 @@ micronaut:
       localhost-pass-through: true
       configurations:
         xivgear:
-#          allowed-origins:
-#            - http://localhost:8086
           allowed-origins-regex: '.*'
 
